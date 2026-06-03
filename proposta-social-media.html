@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Leo — Proposta Social Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@75..100,500;75..100,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FF2A1A;
+      --bg-depth: #3B0000;
+      --bg-deep-red: #A10F14;
+      --text-primary: #FFFFFF;
+      --text-muted: rgba(255,255,255,0.72);
+      --accent-gold: #FFD48A;
+      --accent-yellow: #FFF200;
+      --surface-glass: rgba(255,255,255,0.12);
+      --surface-glass-soft: rgba(255,255,255,0.08);
+      --surface-glass-strong: rgba(255,255,255,0.18);
+      --line: rgba(255,255,255,0.14);
+      --safe: #63D471;
+      --care: #FFD166;
+      --danger: #FF8A80;
+      --shadow: 0 18px 50px rgba(18,0,0,0.28);
+      --blur: 18px;
+      --radius-card: 28px;
+      --radius-table: 18px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 500;
+      background: var(--bg-depth);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 55% at 15% 5%, rgba(255, 42, 26, 0.55) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 85% 85%, rgba(161, 15, 20, 0.45) 0%, transparent 60%),
+        var(--bg-depth);
+      z-index: -1;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      background: rgba(59,0,0,0.88);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--line);
+    }
+
+    .brand-title {
+      font-size: 12px;
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    nav { display: flex; gap: 28px; flex-wrap: wrap; justify-content: flex-end; }
+
+    nav a {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent-gold); }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 72px 48px 120px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+    }
+
+    .hero {
+      margin-bottom: 88px;
+      animation: fadeUp 0.65s ease both;
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 7vw, 78px);
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: -0.03em;
+      line-height: 0.94;
+      margin-bottom: 22px;
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    section {
+      margin-bottom: 88px;
+      animation: fadeUp 0.65s ease both;
+    }
+    section:nth-of-type(1) { animation-delay: 0.05s; }
+    section:nth-of-type(2) { animation-delay: 0.12s; }
+    section:nth-of-type(3) { animation-delay: 0.18s; }
+
+    .section-header { margin-bottom: 36px; }
+
+    .section-title {
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 620px;
+      line-height: 1.65;
+    }
+
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .deliverable-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 26px 30px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .deliverable-card:hover {
+      background: var(--surface-glass-strong);
+      transform: translateY(-2px);
+    }
+
+    .deliverable-card.extra {
+      border-color: rgba(255,212,138,0.35);
+      background: rgba(255,212,138,0.07);
+    }
+    .deliverable-card.active {
+      border-color: rgba(255,42,26,0.5);
+      background: rgba(255,42,26,0.12);
+    }
+
+    .deliverable-num {
+      font-size: 32px;
+      font-weight: 700;
+      font-stretch: 75%;
+      color: rgba(255,255,255,0.18);
+      min-width: 36px;
+      line-height: 1;
+    }
+
+    .deliverable-name {
+      font-size: 17px;
+      font-weight: 700;
+      font-stretch: 75%;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .deliverable-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .badge-extra {
+      background: rgba(255,212,138,0.18);
+      color: var(--accent-gold);
+      border: 1px solid rgba(255,212,138,0.35);
+    }
+    .badge-priority {
+      background: rgba(255,242,0,0.15);
+      color: var(--accent-yellow);
+      border: 1px solid rgba(255,242,0,0.35);
+    }
+
+    .content-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 38px 42px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .content-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+
+    .content-card-title {
+      font-size: 28px;
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .content-card-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 28px;
+      max-width: 680px;
+    }
+
+    .mix-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .mix-chip {
+      padding: 14px 22px;
+      background: var(--surface-glass-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-table);
+      text-align: center;
+    }
+
+    .mix-chip strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      font-stretch: 75%;
+      color: var(--accent-gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .mix-chip span {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .plan-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .plan-card.featured {
+      border-color: rgba(255,212,138,0.4);
+      background: rgba(255,212,138,0.07);
+    }
+
+    .plan-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+
+    .plan-card-title {
+      font-size: 22px;
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .plan-card-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .plan-price {
+      font-size: clamp(36px, 5vw, 48px);
+      font-weight: 700;
+      font-stretch: 75%;
+      color: var(--accent-gold);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .plan-period {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .plan-total {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .plan-features li span.icon {
+      color: var(--safe);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .plan-footnote {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .scope-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scope-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .scope-list li span.icon { color: var(--safe); flex-shrink: 0; margin-top: 1px; }
+
+    .sep {
+      height: 1px;
+      background: var(--line);
+      margin-bottom: 88px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 36px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer p {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 14px 22px; }
+      nav { display: none; }
+      main { padding: 44px 22px 72px; }
+      .deliverables-grid,
+      .plans-grid { grid-template-columns: 1fr; }
+      .content-card { padding: 26px 22px; }
+      .plan-card { padding: 26px 22px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-mark">
+      <svg fill="white" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 20"><path fill="#fff" d="M33.023 3.575c-2.001.003-3.093 1.21-3.09 3.32l.008 6.858c.003 2.11 1.098 3.315 3.1 3.312 2-.003 3.092-1.21 3.09-3.32l-.009-6.858c-.003-2.11-1.097-3.315-3.099-3.312zm.015 11.606c-.649.001-1.057-.356-1.058-1.298l-.009-7.122c-.001-.942.406-1.3 1.055-1.302.648 0 1.057.357 1.058 1.299l.009 7.122c.001.942-.407 1.3-1.055 1.301zm-6.1-3.176l.002 1.884c.001.942-.406 1.282-1.055 1.283-.648 0-1.056-.338-1.058-1.28l-.009-7.122c-.001-.942.406-1.3 1.055-1.302.648 0 1.057.357 1.058 1.299l.002 1.413 1.927-.002-.002-1.281c-.002-2.11-1.041-3.315-3.043-3.313-2 .003-3.037 1.21-3.034 3.32l.008 6.859c.003 2.11 1.042 3.314 3.043 3.312 2.002-.003 3.038-1.21 3.035-3.32l-.002-1.752-1.927.002zM13.055 6.352L8.68 10.813c-.06.062-.017.166.067.166l4.382-.006a.096.096 0 00.096-.097l-.006-4.456c0-.087-.103-.13-.163-.068zm5.862 7.88l-2.687.004a.035.035 0 00-.035.035l.004 2.879c0 .02-.015.035-.035.035l-3.01.004a.035.035 0 01-.034-.035l-.004-2.879a.035.035 0 00-.034-.035l-8.796.012a.141.141 0 01-.14-.142l-.003-2.624v-.004a.795.795 0 01.223-.588l8.758-8.928a.035.035 0 01.025-.01l2.846-.004c.005 0 .009.001.014.003a.367.367 0 01.216.348l.01 8.677c0 .019.017.035.036.035l2.641-.004a.035.035 0 00.035-.035l-.011-8.5c-.002-1.364-1.1-2.478-2.442-2.476L4.18.016a.035.035 0 00-.034.036l.008 6.856c0 .031.037.047.06.025l4.994-5.064a.034.034 0 01.024-.01l2.603-.003c.03 0 .046.037.025.06l-8.118 8.41a.034.034 0 01-.049 0l-1.529-1.55a.036.036 0 01-.01-.026L2.143.074A.035.035 0 002.104.04C.976.185.086 1.131 0 2.294v5.972l.011 8.9a2.48 2.48 0 001.937 2.424h14.974c1.15-.199 2.034-1.224 2.032-2.448l-.003-2.873a.035.035 0 00-.035-.036zM66.47 3.682l.01 7.895-2.104-7.892-2.557.003.017 13.19 1.834-.003-.012-9.553 2.55 9.55 2.094-.004-.016-13.188-1.816.002zm-23.33.031l-1.378 9.366-1.513-9.362-2.835.003.017 13.19 1.779-.003-.012-9.327 1.532 9.325 1.927-.003 1.396-9.46.012 9.458 1.928-.002-.017-13.19-2.835.005h-.001zm33.133-.043l-1.946.002-1.549 6.013-1.564-6.009-2.131.003 2.587 8.814.005 4.371 2.039-.003-.006-4.37 2.565-8.821zm-20.44.026l-2.058 13.192 1.871-.003.35-2.393 2.501-.003.355 2.392 2.057-.003-2.092-13.186-2.983.004zm.42 9.005l.974-6.67.99 6.668-1.964.002zm-5.793-8.998l-3.002.004.017 13.189 2.038-.003-.006-4.955.964-.002c2.038-.002 3.037-1.153 3.035-3.263l-.003-1.715c-.002-2.11-1.005-3.258-3.043-3.255zm.008 6.35h-.964L49.5 5.589l.964-.001c.648-.001 1.001.3 1.002 1.242l.003 1.978c.001.942-.35 1.245-1 1.245z"></path></svg>
+    </span>
+    <div class="brand-divider"></div>
+    <span class="brand-title">Hotel Leo &mdash; Proposta</span>
+  </div>
+  <nav>
+    <a href="#parceria">A Parceria</a>
+    <a href="#social">Social Media</a>
+    <a href="#escopo">Escopo</a>
+    <a href="#planos">Planos</a>
+    <a href="#contrato">Contrato</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="hero">
+    <div class="eyebrow">Proposta Comercial &middot; Junho 2026</div>
+    <h1 class="hero-title">O próximo passo<br>dessa parceria.</h1>
+    <p class="hero-subtitle">Social Media estruturado para Facebook e Instagram — conteúdo com identidade, calendário consistente e presença que gera resultado para o Hotel Leo.</p>
+  </div>
+
+  <section id="parceria">
+    <div class="section-header">
+      <div class="eyebrow">A Parceria</div>
+      <h2 class="section-title">Tudo que evoluímos<br>juntos.</h2>
+      <p class="section-desc">As entregas de junho construíram a base digital. Agora, a proposta é sustentar e escalar a presença nas redes com operação recorrente V4.</p>
+    </div>
+
+    <div class="deliverables-grid">
+      <div class="deliverable-card">
+        <div class="deliverable-num">&#10003;</div>
+        <div>
+          <div class="deliverable-name">Landing Page</div>
+          <div class="deliverable-sub">Destino de campanhas</div>
+        </div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-num">&#10003;</div>
+        <div>
+          <div class="deliverable-name">Setup Social &amp; Ads</div>
+          <div class="deliverable-sub">Meta e Google no ar</div>
+        </div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-num">&#10003;</div>
+        <div>
+          <div class="deliverable-name">Google Meu Negócio</div>
+          <div class="deliverable-sub">Presença local</div>
+        </div>
+      </div>
+      <div class="deliverable-card active">
+        <div class="deliverable-num">&#8594;</div>
+        <div>
+          <div class="deliverable-name">Social Media</div>
+          <div class="badge badge-priority">Prioridade 01</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <section id="social">
+    <div class="section-header">
+      <div class="eyebrow">Social Media</div>
+      <h2 class="section-title">Presença que<br>gera resultado.</h2>
+      <p class="section-desc">Gestão contínua de Facebook e Instagram — não é preenchimento de calendário, é construção de marca com ritmo e padrão visual.</p>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-label">Prioridade 01 &mdash; Facebook e Instagram</div>
+      <div class="content-card-title">Operação mensal nos dois canais.</div>
+      <p class="content-card-desc">
+        Calendário editorial com peças estáticas e vídeos, adaptadas por rede, alinhadas ao tom de voz e à linha visual já construída na parceria.
+      </p>
+      <div class="mix-row">
+        <div class="mix-chip"><strong>8</strong><span>peças / mês</span></div>
+        <div class="mix-chip"><strong>6</strong><span>estáticos</span></div>
+        <div class="mix-chip"><strong>2</strong><span>vídeos</span></div>
+        <div class="mix-chip"><strong>2</strong><span>canais</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <section id="escopo">
+    <div class="section-header">
+      <div class="eyebrow">Escopo</div>
+      <h2 class="section-title">O que está<br>incluso.</h2>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-label">01 &mdash; Produção</div>
+      <div class="content-card-title">Conteúdo com identidade.</div>
+      <p class="content-card-desc">
+        Cada peça tem função na jornada — divulgação, prova social, oferta e relacionamento — mantendo consistência com o que já foi entregue.
+      </p>
+      <ul class="scope-list">
+        <li><span class="icon">&#10003;</span> 8 publicações por mês (6 estáticos + 2 vídeos)</li>
+        <li><span class="icon">&#10003;</span> Gestão Facebook e Instagram</li>
+        <li><span class="icon">&#10003;</span> Calendário e padrão visual da marca</li>
+        <li><span class="icon">&#10003;</span> Operação recorrente V4</li>
+      </ul>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-label">02 &mdash; Expansão opcional</div>
+      <div class="content-card-title">Volume ampliado.</div>
+      <p class="content-card-desc" style="margin-bottom:0;">
+        Segunda opção com <strong style="color:var(--text-primary);">4 peças adicionais</strong> por mês (12 no total), para acelerar frequência em campanhas sazonais e alta temporada.
+      </p>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <section id="planos">
+    <div class="section-header">
+      <div class="eyebrow">Investimento</div>
+      <h2 class="section-title">Duas visões.<br>Mesma parceria.</h2>
+      <p class="section-desc">Ambas as opções em contrato de 12 meses, com fee mensal fixo e escopo claro de entregas.</p>
+    </div>
+
+    <div class="plans-grid">
+      <article class="plan-card featured">
+        <div class="plan-card-label">Prioridade 01</div>
+        <div class="plan-card-title">Social Media Essencial</div>
+        <div class="plan-card-sub">Facebook e Instagram &middot; 8 peças/mês</div>
+        <div class="plan-price">R$ 4.000</div>
+        <div class="plan-period">por mês &middot; contrato 12 meses</div>
+        <div class="plan-total">Investimento total: R$ 48.000</div>
+        <ul class="plan-features">
+          <li><span class="icon">&#10003;</span> 6 estáticos + 2 vídeos por mês</li>
+          <li><span class="icon">&#10003;</span> Gestão FB + Instagram</li>
+          <li><span class="icon">&#10003;</span> Calendário e identidade visual</li>
+          <li><span class="icon">&#10003;</span> Operação recorrente V4</li>
+        </ul>
+        <p class="plan-footnote">Recomendado para sustentar presença com ritmo consistente.</p>
+      </article>
+
+      <article class="plan-card">
+        <div class="plan-card-label">Opção ampliada</div>
+        <div class="plan-card-title">Social Media Ampliado</div>
+        <div class="plan-card-sub">Essencial + 4 peças extras/mês</div>
+        <div class="plan-price">R$ 5.500</div>
+        <div class="plan-period">por mês &middot; contrato 12 meses</div>
+        <div class="plan-total">Investimento total: R$ 66.000</div>
+        <ul class="plan-features">
+          <li><span class="icon">&#10003;</span> Tudo do plano Essencial</li>
+          <li><span class="icon">&#10003;</span> + 4 peças adicionais (12/mês)</li>
+          <li><span class="icon">&#10003;</span> Maior frequência de conteúdo</li>
+          <li><span class="icon">&#10003;</span> Ideal para alta temporada</li>
+        </ul>
+        <p class="plan-footnote">Para quem quer acelerar volume sem trocar de parceiro.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <section id="contrato">
+    <div class="section-header">
+      <div class="eyebrow">Condições</div>
+      <h2 class="section-title">Contrato e<br>próximos passos.</h2>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-label">Hotel Leo</div>
+      <div class="content-card-title">Formalização em 12 meses.</div>
+      <p class="content-card-desc">
+        Proposta válida para contrato de prestação de serviços com duração de 12 meses e fee mensal recorrente conforme plano escolhido.
+      </p>
+      <ul class="scope-list">
+        <li><span class="icon">&#10003;</span> Vigência: 12 meses</li>
+        <li><span class="icon">&#10003;</span> Fee mensal: R$ 4.000 ou R$ 5.500</li>
+        <li><span class="icon">&#10003;</span> Canais: Facebook + Instagram em ambos os planos</li>
+        <li><span class="icon">&#10003;</span> Parceiro de entrega: V4 Company</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <svg fill="white" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 20" style="opacity:0.5"><path fill="#fff" d="M33.023 3.575c-2.001.003-3.093 1.21-3.09 3.32l.008 6.858c.003 2.11 1.098 3.315 3.1 3.312 2-.003 3.092-1.21 3.09-3.32l-.009-6.858c-.003-2.11-1.097-3.315-3.099-3.312zm.015 11.606c-.649.001-1.057-.356-1.058-1.298l-.009-7.122c-.001-.942.406-1.3 1.055-1.302.648 0 1.057.357 1.058 1.299l.009 7.122c.001.942-.407 1.3-1.055 1.301zm-6.1-3.176l.002 1.884c.001.942-.406 1.282-1.055 1.283-.648 0-1.056-.338-1.058-1.28l-.009-7.122c-.001-.942.406-1.3 1.055-1.302.648 0 1.057.357 1.058 1.299l.002 1.413 1.927-.002-.002-1.281c-.002-2.11-1.041-3.315-3.043-3.313-2 .003-3.037 1.21-3.034 3.32l.008 6.859c.003 2.11 1.042 3.314 3.043 3.312 2.002-.003 3.038-1.21 3.035-3.32l-.002-1.752-1.927.002zM13.055 6.352L8.68 10.813c-.06.062-.017.166.067.166l4.382-.006a.096.096 0 00.096-.097l-.006-4.456c0-.087-.103-.13-.163-.068zm5.862 7.88l-2.687.004a.035.035 0 00-.035.035l.004 2.879c0 .02-.015.035-.035.035l-3.01.004a.035.035 0 01-.034-.035l-.004-2.879a.035.035 0 00-.034-.035l-8.796.012a.141.141 0 01-.14-.142l-.003-2.624v-.004a.795.795 0 01.223-.588l8.758-8.928a.035.035 0 01.025-.01l2.846-.004c.005 0 .009.001.014.003a.367.367 0 01.216.348l.01 8.677c0 .019.017.035.036.035l2.641-.004a.035.035 0 00.035-.035l-.011-8.5c-.002-1.364-1.1-2.478-2.442-2.476L4.18.016a.035.035 0 00-.034.036l.008 6.856c0 .031.037.047.06.025l4.994-5.064a.034.034 0 01.024-.01l2.603-.003c.03 0 .046.037.025.06l-8.118 8.41a.034.034 0 01-.049 0l-1.529-1.55a.036.036 0 01-.01-.026L2.143.074A.035.035 0 002.104.04C.976.185.086 1.131 0 2.294v5.972l.011 8.9a2.48 2.48 0 001.937 2.424h14.974c1.15-.199 2.034-1.224 2.032-2.448l-.003-2.873a.035.035 0 00-.035-.036zM66.47 3.682l.01 7.895-2.104-7.892-2.557.003.017 13.19 1.834-.003-.012-9.553 2.55 9.55 2.094-.004-.016-13.188-1.816.002zm-23.33.031l-1.378 9.366-1.513-9.362-2.835.003.017 13.19 1.779-.003-.012-9.327 1.532 9.325 1.927-.003 1.396-9.46.012 9.458 1.928-.002-.017-13.19-2.835.005h-.001zm33.133-.043l-1.946.002-1.549 6.013-1.564-6.009-2.131.003 2.587 8.814.005 4.371 2.039-.003-.006-4.37 2.565-8.821zm-20.44.026l-2.058 13.192 1.871-.003.35-2.393 2.501-.003.355 2.392 2.057-.003-2.092-13.186-2.983.004zm.42 9.005l.974-6.67.99 6.668-1.964.002zm-5.793-8.998l-3.002.004.017 13.189 2.038-.003-.006-4.955.964-.002c2.038-.002 3.037-1.153 3.035-3.263l-.003-1.715c-.002-2.11-1.005-3.258-3.043-3.255zm.008 6.35h-.964L49.5 5.589l.964-.001c.648-.001 1.001.3 1.002 1.242l.003 1.978c.001.942-.35 1.245-1 1.245z"></path></svg>
+  <p>Hotel Leo &middot; Proposta Social Media &middot; Junho 2026</p>
+</footer>
+
+</body>
+</html>
